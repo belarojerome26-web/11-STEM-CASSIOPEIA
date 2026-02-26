@@ -1,0 +1,861 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Café Reviews | Before the Coffee Gets Cold&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&amp;family=Inter:wght@300;400;500;600&amp;family=Noto+Serif+JP:wght@300;400;600&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tailwind.config = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>theme: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>extend: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>fontFamily: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'serif': ['Cormorant Garamond', 'serif'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'sans': ['Inter', 'sans-serif'],</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'jp': ['Noto Serif JP', 'serif'],</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>colors: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>'coffee': {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>50: '#fdf8f6',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>100: '#f2e8e5',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>200: '#eaddd7',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>300: '#e0cec7',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>400: '#d2bab0',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>500: '#a07e6f',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>600: '#816456',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>700: '#6b5347',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>800: '#5a453b',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>900: '#4a3a32',</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>950: '#2a211d',</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #1a1512;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #f5f5f0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.glass-panel {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(42, 33, 29, 0.6);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(12px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 1px solid rgba(160, 126, 111, 0.2);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.review-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.3s ease;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.review-card:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-4px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 20px 40px rgba(0,0,0,0.4);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-color: rgba(160, 126, 111, 0.4);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.star-rating {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #a07e6f;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.star-rating .active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #f2e8e5;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tag-pill {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: all 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tag-pill:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: rgba(160, 126, 111, 0.3);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.steam-bg {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0.03;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 100 Q30 50 50 0' stroke='%23d2bab0' fill='none' stroke-width='0.5'/%3E%3C/svg%3E");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.modal-enter {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: modalEnter 0.3s ease-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes modalEnter {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>from { opacity: 0; transform: scale(0.95); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>to { opacity: 1; transform: scale(1); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.like-btn.active {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #eaddd7;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.truncate-3 {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: -webkit-box;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-line-clamp: 3;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-box-orient: vertical;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.empty-icon {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: float 6s ease-in-out infinite;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes float {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0%, 100% { transform: translateY(0px); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>50% { transform: translateY(-20px); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.steam-particle {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="font-sans antialiased min-h-screen relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="steam-bg"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="steam-container" class="fixed inset-0 pointer-events-none z-0"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Navigation --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav class="fixed top-0 w-full z-50 glass-panel border-b border-coffee-800/30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-between items-center h-16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fas fa-mug-hot text-coffee-400 text-xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span class="font-serif text-xl italic text-coffee-100"&gt;Funiculi Funicula Reviews&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="openModal()" class="bg-coffee-600 hover:bg-coffee-500 text-white px-4 py-2 rounded-sm text-sm font-medium transition-colors flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fas fa-pen"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span&gt;Write First Review&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Hero Section --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header class="relative pt-24 pb-12 px-4 sm:px-6 lg:px-8 z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid md:grid-cols-3 gap-8 items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="md:col-span-2 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-coffee-400 text-sm tracking-widest uppercase font-medium"&gt;Community Reviews&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h1 class="font-serif text-4xl md:text-5xl lg:text-6xl text-coffee-100 leading-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Before the Coffee&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="italic text-coffee-300"&gt;Gets Cold&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-coffee-300 text-lg max-w-2xl leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>A blank slate. A fresh cup. Be the first to share your journey through the café. What would you change if you could go back?</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-6 pt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-2xl font-serif text-coffee-100" id="total-reviews"&gt;0&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-xs text-coffee-500 uppercase tracking-wider"&gt;Reviews&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-px h-8 bg-coffee-700"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-2xl font-serif text-coffee-100" id="avg-rating"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-xs text-coffee-500 uppercase tracking-wider"&gt;Avg Rating&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-px h-8 bg-coffee-700"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center space-x-1 text-coffee-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="far fa-star"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="far fa-star"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="far fa-star"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="far fa-star"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;i class="far fa-star"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="hidden md:block"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="glass-panel p-6 rounded-lg border border-coffee-700/50 opacity-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between items-center text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-coffee-500"&gt;5 Stars&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex-1 mx-3 h-2 bg-coffee-800 rounded-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="h-full bg-coffee-400 w-0"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-coffee-600 w-8 text-right"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between items-center text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-coffee-500"&gt;4 Stars&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex-1 mx-3 h-2 bg-coffee-800 rounded-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="h-full bg-coffee-400 w-0"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-coffee-600 w-8 text-right"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between items-center text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-coffee-500"&gt;3 Stars&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex-1 mx-3 h-2 bg-coffee-800 rounded-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="h-full bg-coffee-400 w-0"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-coffee-600 w-8 text-right"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between items-center text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-coffee-500"&gt;2 Stars&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex-1 mx-3 h-2 bg-coffee-800 rounded-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="h-full bg-coffee-400 w-0"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-coffee-600 w-8 text-right"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex justify-between items-center text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-coffee-500"&gt;1 Star&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="flex-1 mx-3 h-2 bg-coffee-800 rounded-full overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="h-full bg-coffee-400 w-0"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-coffee-600 w-8 text-right"&gt;0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="mt-4 text-center text-coffee-600 text-xs italic"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Waiting for first review...</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Filters (Disabled State) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="sticky top-16 z-40 glass-panel border-b border-coffee-800/30 py-4 px-4 sm:px-6 lg:px-8 opacity-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center space-x-2 overflow-x-auto pb-2 sm:pb-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="px-4 py-1.5 rounded-full text-sm border border-coffee-600 bg-coffee-600 text-white" disabled&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>All Reviews</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="px-4 py-1.5 rounded-full text-sm border border-coffee-700 text-coffee-600" disabled&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>5 Stars</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="px-4 py-1.5 rounded-full text-sm border border-coffee-700 text-coffee-600" disabled&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>4 Stars</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="px-4 py-1.5 rounded-full text-sm border border-coffee-700 text-coffee-600" disabled&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Character Analysis</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;select disabled class="bg-coffee-900 border border-coffee-700 text-coffee-600 text-sm rounded-sm px-3 py-1.5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;option&gt;Newest First&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Empty State --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main class="relative z-10 px-4 sm:px-6 lg:px-8 py-24"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-4xl mx-auto text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="empty-icon mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i class="fas fa-mug-hot text-8xl text-coffee-800"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="font-serif text-3xl md:text-4xl text-coffee-200 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>The Café is Empty</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-coffee-400 text-lg mb-8 max-w-xl mx-auto leading-relaxed"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>No one has taken the time-traveling seat yet. No stories have been shared.<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>The coffee is brewing, the ghost is waiting, and the chair is vacant.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button onclick="openModal()" class="bg-coffee-600 hover:bg-coffee-500 text-white px-8 py-3 rounded-sm text-lg font-medium transition-colors inline-flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;i class="fas fa-pen"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;span&gt;Write the First Review&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-coffee-600 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Share your thoughts on Toshikazu Kawaguchi's novel</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="mt-16 grid md:grid-cols-3 gap-6 text-left max-w-3xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="glass-panel p-4 rounded-sm border border-coffee-800/30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-coffee-500 text-xs uppercase tracking-widest mb-2"&gt;Step 1&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-coffee-300 text-sm"&gt;Rate the book and choose your favorite character's story&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="glass-panel p-4 rounded-sm border border-coffee-800/30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-coffee-500 text-xs uppercase tracking-widest mb-2"&gt;Step 2&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-coffee-300 text-sm"&gt;Write about what resonated with you—the themes, the emotions, the rules&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="glass-panel p-4 rounded-sm border border-coffee-800/30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-coffee-500 text-xs uppercase tracking-widest mb-2"&gt;Step 3&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-coffee-300 text-sm"&gt;Tag your review to help others find perspectives like yours&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Write Review Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="review-modal" class="fixed inset-0 z-50 hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal()"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="relative min-h-screen flex items-center justify-center p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="glass-panel w-full max-w-2xl rounded-lg border border-coffee-600/50 modal-enter max-h-[90vh] overflow-y-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="sticky top-0 glass-panel border-b border-coffee-700/50 p-6 flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h2 class="font-serif text-2xl text-coffee-100"&gt;Write Your Review&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="closeModal()" class="text-coffee-400 hover:text-white transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fas fa-times text-xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;form id="review-form" class="p-6 space-y-6" onsubmit="submitReview(event)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Rating --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-sm font-medium text-coffee-300 mb-2"&gt;Your Rating &lt;span class="text-red-400"&gt;*&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center space-x-2" id="star-input"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" onclick="setRating(1)" class="star-btn text-2xl text-coffee-700 hover:text-coffee-300 transition-colors"&gt;&lt;i class="fas fa-star"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" onclick="setRating(2)" class="star-btn text-2xl text-coffee-700 hover:text-coffee-300 transition-colors"&gt;&lt;i class="fas fa-star"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" onclick="setRating(3)" class="star-btn text-2xl text-coffee-700 hover:text-coffee-300 transition-colors"&gt;&lt;i class="fas fa-star"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" onclick="setRating(4)" class="star-btn text-2xl text-coffee-700 hover:text-coffee-300 transition-colors"&gt;&lt;i class="fas fa-star"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" onclick="setRating(5)" class="star-btn text-2xl text-coffee-700 hover:text-coffee-300 transition-colors"&gt;&lt;i class="fas fa-star"&gt;&lt;/i&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="hidden" id="rating-value" required&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-red-400 text-sm mt-1 hidden" id="rating-error"&gt;Please select a rating&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Name --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-sm font-medium text-coffee-300 mb-2"&gt;Your Name &lt;span class="text-red-400"&gt;*&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="reviewer-name" required</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>class="w-full bg-coffee-900/50 border border-coffee-700 rounded-sm px-4 py-2 text-coffee-100 placeholder-coffee-600 focus:outline-none focus:border-coffee-500 transition-colors"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>placeholder="How should we address you?"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Title --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-sm font-medium text-coffee-300 mb-2"&gt;Review Title &lt;span class="text-red-400"&gt;*&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="text" id="review-title" required</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>class="w-full bg-coffee-900/50 border border-coffee-700 rounded-sm px-4 py-2 text-coffee-100 placeholder-coffee-600 focus:outline-none focus:border-coffee-500 transition-colors"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>placeholder="Sum up your experience in a few words"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Content --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-sm font-medium text-coffee-300 mb-2"&gt;Your Review &lt;span class="text-red-400"&gt;*&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;textarea id="review-content" required rows="5"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>class="w-full bg-coffee-900/50 border border-coffee-700 rounded-sm px-4 py-2 text-coffee-100 placeholder-coffee-600 focus:outline-none focus:border-coffee-500 transition-colors resize-none"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>placeholder="What did you think about the book? Which character's story resonated with you? Would you sit in the time-traveling chair?"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-between text-xs text-coffee-500 mt-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span&gt;Min. 50 characters&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;span id="char-count"&gt;0 characters&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Tags --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-sm font-medium text-coffee-300 mb-2"&gt;Tags (select all that apply)&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" onclick="toggleTag(this)" class="tag-btn px-3 py-1 rounded-full text-xs border border-coffee-700 text-coffee-400 hover:border-coffee-500 transition-all" data-tag="emotional"&gt;Emotional&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" onclick="toggleTag(this)" class="tag-btn px-3 py-1 rounded-full text-xs border border-coffee-700 text-coffee-400 hover:border-coffee-500 transition-all" data-tag="character"&gt;Character Analysis&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" onclick="toggleTag(this)" class="tag-btn px-3 py-1 rounded-full text-xs border border-coffee-700 text-coffee-400 hover:border-coffee-500 transition-all" data-tag="philosophical"&gt;Philosophical&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" onclick="toggleTag(this)" class="tag-btn px-3 py-1 rounded-full text-xs border border-coffee-700 text-coffee-400 hover:border-coffee-500 transition-all" data-tag="spoilers"&gt;Contains Spoilers&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" onclick="toggleTag(this)" class="tag-btn px-3 py-1 rounded-full text-xs border border-coffee-700 text-coffee-400 hover:border-coffee-500 transition-all" data-tag="reread"&gt;Worth Re-reading&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;button type="button" onclick="toggleTag(this)" class="tag-btn px-3 py-1 rounded-full text-xs border border-coffee-700 text-coffee-400 hover:border-coffee-500 transition-all" data-tag="recommend"&gt;Highly Recommend&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="hidden" id="selected-tags"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Favorite Character --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;label class="block text-sm font-medium text-coffee-300 mb-2"&gt;Favorite Character/Story&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select id="favorite-character" class="w-full bg-coffee-900/50 border border-coffee-700 rounded-sm px-4 py-2 text-coffee-100 focus:outline-none focus:border-coffee-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value=""&gt;Select a character...&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="fumiko"&gt;Fumiko (The Lovers)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="kohtake"&gt;Kohtake (Husband and Wife)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="hirai"&gt;Hirai (The Sisters)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="kei"&gt;Kei (Mother and Child)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="kazu"&gt;Kazu (The Waitress)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="ghost"&gt;The Ghost&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="all"&gt;Loved them all&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="pt-4 border-t border-coffee-700/50 flex justify-end space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="button" onclick="closeModal()" class="px-6 py-2 rounded-sm border border-coffee-600 text-coffee-300 hover:bg-coffee-800 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Cancel</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button type="submit" class="px-6 py-2 rounded-sm bg-coffee-600 text-white hover:bg-coffee-500 transition-colors font-medium"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Publish Review</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Reviews Grid (Hidden Initially) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main id="reviews-container" class="relative z-10 px-4 sm:px-6 lg:px-8 py-8 pb-24 hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Filters --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;section class="glass-panel border border-coffee-800/30 rounded-lg p-4 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-wrap items-center justify-between gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-2 overflow-x-auto pb-2 sm:pb-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="filterReviews('all')" class="filter-btn active px-4 py-1.5 rounded-full text-sm border border-coffee-600 bg-coffee-600 text-white transition-all" data-filter="all"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>All Reviews</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="filterReviews('5')" class="filter-btn px-4 py-1.5 rounded-full text-sm border border-coffee-700 text-coffee-300 hover:border-coffee-500 transition-all" data-filter="5"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>5 Stars</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="filterReviews('4')" class="filter-btn px-4 py-1.5 rounded-full text-sm border border-coffee-700 text-coffee-300 hover:border-coffee-500 transition-all" data-filter="4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>4 Stars</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="filterReviews('3')" class="filter-btn px-4 py-1.5 rounded-full text-sm border border-coffee-700 text-coffee-300 hover:border-coffee-500 transition-all" data-filter="3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>3 Stars</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="filterReviews('character')" class="filter-btn px-4 py-1.5 rounded-full text-sm border border-coffee-700 text-coffee-300 hover:border-coffee-500 transition-all" data-filter="character"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Character Analysis</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button onclick="filterReviews('emotional')" class="filter-btn px-4 py-1.5 rounded-full text-sm border border-coffee-700 text-coffee-300 hover:border-coffee-500 transition-all" data-filter="emotional"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>Emotional Impact</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;select id="sort-select" onchange="sortReviews()" class="bg-coffee-900 border border-coffee-700 text-coffee-200 text-sm rounded-sm px-3 py-1.5 focus:outline-none focus:border-coffee-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="newest"&gt;Newest First&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="oldest"&gt;Oldest First&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="highest"&gt;Highest Rated&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="lowest"&gt;Lowest Rated&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="popular"&gt;Most Popular&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="reviews-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;!-- Reviews injected by JS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="empty-filter-state" class="hidden text-center py-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i class="fas fa-filter text-4xl text-coffee-700 mb-4"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-coffee-400"&gt;No reviews match this filter.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Detail Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="detail-modal" class="fixed inset-0 z-50 hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeDetailModal()"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="relative min-h-screen flex items-center justify-center p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="glass-panel w-full max-w-3xl rounded-lg border border-coffee-600/50 modal-enter max-h-[90vh] overflow-y-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="p-6 md:p-8" id="detail-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;!-- Content injected by JS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Footer --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;footer class="relative z-10 border-t border-coffee-800/30 py-8 px-4 sm:px-6 lg:px-8 mt-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="max-w-7xl mx-auto text-center text-coffee-600 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="font-serif italic text-coffee-500 mb-2"&gt;"The present won't change, but you will."&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Waiting for the first traveler to arrive.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/footer&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Empty Data Store</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let reviews = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentFilter = 'all';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentSort = 'newest';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let selectedRating = 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let selectedTags = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Initialize</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateStats();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>initSteam();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Character count</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('review-content').addEventListener('input', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('char-count').textContent = e.target.value.length + ' characters';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Steam Animation</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function initSteam() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const container = document.getElementById('steam-container');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>function createParticle() {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const particle = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>particle.className = 'steam-particle';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const size = Math.random() * 60 + 20;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>particle.style.width = size + 'px';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>particle.style.height = size + 'px';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>particle.style.left = Math.random() * 100 + '%';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>particle.style.bottom = '0';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>particle.style.opacity = '0';</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.appendChild(particle);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>let pos = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let opacity = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let drift = (Math.random() - 0.5) * 2;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const animate = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>pos += 0.5;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>opacity = pos &lt; 50 ? pos / 100 : Math.max(0, (100 - pos) / 100);</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>particle.style.bottom = pos + '%';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>particle.style.opacity = opacity * 0.15;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>particle.style.transform = `translateX(${drift * pos / 10}px)`;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (pos &lt; 100) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>requestAnimationFrame(animate);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>particle.remove();</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>requestAnimationFrame(animate);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>setInterval(createParticle, 2000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Render Reviews</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderReviews() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const grid = document.getElementById('reviews-grid');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const emptyFilter = document.getElementById('empty-filter-state');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let filtered = reviews.filter(r =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (currentFilter === 'all') return true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (['5', '4', '3', '2', '1'].includes(currentFilter)) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>return r.rating === parseInt(currentFilter);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return r.tags.includes(currentFilter);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Sort</p>
+<p class="p1"><span class="Apple-converted-space">            </span>filtered.sort((a, b) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>switch(currentSort) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'newest': return new Date(b.date) - new Date(a.date);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'oldest': return new Date(a.date) - new Date(b.date);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'highest': return b.rating - a.rating;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'lowest': return a.rating - b.rating;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>case 'popular': return b.likes - a.likes;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>default: return 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (filtered.length === 0 &amp;&amp; reviews.length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>grid.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>emptyFilter.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>emptyFilter.classList.add('hidden');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>grid.innerHTML = filtered.map(review =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;article class="review-card glass-panel rounded-lg border border-coffee-800/50 overflow-hidden cursor-pointer" onclick="openDetail(${review.id})"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex justify-between items-start mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center space-x-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="w-10 h-10 rounded-full bg-coffee-700 flex items-center justify-center text-coffee-200 font-serif text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>${review.avatar}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="text-coffee-200 font-medium text-sm"&gt;${review.name}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="text-coffee-500 text-xs"&gt;${formatDate(review.date)}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center space-x-1 star-rating"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>${renderStars(review.rating)}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="font-serif text-xl text-coffee-100 mb-3 line-clamp-2"&gt;${review.title}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-coffee-300 text-sm leading-relaxed mb-4 truncate-3"&gt;${review.content}&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-wrap gap-2 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${review.tags.map(tag =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="tag-pill px-2 py-1 rounded-full text-xs border border-coffee-700 text-coffee-400 bg-coffee-900/30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>${tag}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                        </span></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex items-center justify-between pt-4 border-t border-coffee-800/30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex items-center space-x-4 text-sm text-coffee-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button onclick="event.stopPropagation(); likeReview(${review.id})" class="like-btn flex items-center space-x-1 hover:text-coffee-300 transition-colors ${review.liked ? 'active' : ''}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;i class="${review.liked ? 'fas' : 'far'} fa-heart"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span&gt;${review.likes}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${review.character ? `</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="text-xs text-coffee-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>Fav: &lt;span class="text-coffee-400 capitalize"&gt;${getCharacterName(review.character)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/article&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderStars(rating) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return Array(5).fill(0).map((_, i) =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;i class="${i &lt; rating ? 'fas' : 'far'} fa-star ${i &lt; rating ? 'active' : ''}"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join('');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function formatDate(dateStr) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const date = new Date(dateStr);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getCharacterName(char) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const names = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'fumiko': 'Fumiko',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'kohtake': 'Kohtake',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'hirai': 'Hirai',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'kei': 'Kei',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'kazu': 'Kazu',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'ghost': 'The Ghost',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>'all': 'All'</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return names[char] || char;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Stats</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateStats() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('total-reviews').textContent = reviews.length;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (reviews.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('avg-rating').textContent = '—';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const avg = reviews.reduce((acc, r) =&gt; acc + r.rating, 0) / reviews.length;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('avg-rating').textContent = avg.toFixed(1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Filter</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function filterReviews(filter) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentFilter = filter;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.filter-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (btn.dataset.filter === filter) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.classList.add('bg-coffee-600', 'text-white', 'border-coffee-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.classList.remove('text-coffee-300', 'border-coffee-700');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.classList.remove('bg-coffee-600', 'text-white', 'border-coffee-600');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.classList.add('text-coffee-300', 'border-coffee-700');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderReviews();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Sort</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function sortReviews() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentSort = document.getElementById('sort-select').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderReviews();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Like</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function likeReview(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const review = reviews.find(r =&gt; r.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (review) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!review.liked) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>review.likes++;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>review.liked = true;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>review.likes--;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>review.liked = false;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderReviews();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Modal Controls</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openModal() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('review-modal').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.body.style.overflow = 'hidden';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeModal() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('review-modal').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.body.style.overflow = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resetForm();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openDetail(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const review = reviews.find(r =&gt; r.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!review) return;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const content = document.getElementById('detail-content');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>content.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex justify-between items-start mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="w-14 h-14 rounded-full bg-coffee-700 flex items-center justify-center text-coffee-200 font-serif text-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${review.avatar}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-coffee-200 font-medium text-lg"&gt;${review.name}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-coffee-500 text-sm"&gt;${formatDate(review.date)}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="closeDetailModal()" class="text-coffee-400 hover:text-white transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fas fa-times text-xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center space-x-1 star-rating text-lg mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${renderStars(review.rating)}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="font-serif text-3xl text-coffee-100 mb-6"&gt;${review.title}&lt;/h2&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="prose prose-invert max-w-none mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-coffee-200 leading-relaxed whitespace-pre-line"&gt;${review.content}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-wrap gap-2 mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${review.tags.map(tag =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="px-3 py-1 rounded-full text-sm border border-coffee-600 text-coffee-300 bg-coffee-900/50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${tag}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>${review.character ? `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex items-center space-x-2 text-coffee-400 mb-6 p-4 bg-coffee-900/30 rounded-sm border-l-2 border-coffee-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="fas fa-user text-coffee-500"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-sm"&gt;Favorite Character/Story: &lt;span class="text-coffee-200 font-medium"&gt;${getCharacterName(review.character)}&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>` : ''}</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex items-center justify-between pt-6 border-t border-coffee-700/50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button onclick="likeReview(${review.id}); openDetail(${review.id})" class="like-btn flex items-center space-x-2 text-coffee-400 hover:text-coffee-200 transition-colors ${review.liked ? 'text-coffee-200' : ''}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;i class="${review.liked ? 'fas' : 'far'} fa-heart text-xl"&gt;&lt;/i&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span&gt;${review.likes} people found this helpful&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="text-coffee-500 text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Review #${review.id}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('detail-modal').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.body.style.overflow = 'hidden';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeDetailModal() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('detail-modal').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.body.style.overflow = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Form Handling</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function setRating(rating) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedRating = rating;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('rating-value').value = rating;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const stars = document.querySelectorAll('.star-btn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>stars.forEach((btn, index) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (index &lt; rating) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.classList.add('text-coffee-200');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.classList.remove('text-coffee-700');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.classList.remove('text-coffee-200');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>btn.classList.add('text-coffee-700');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('rating-error').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function toggleTag(btn) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const tag = btn.dataset.tag;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (selectedTags.includes(tag)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectedTags = selectedTags.filter(t =&gt; t !== tag);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.remove('bg-coffee-600', 'text-white', 'border-coffee-600');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.add('text-coffee-400', 'border-coffee-700');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>selectedTags.push(tag);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.add('bg-coffee-600', 'text-white', 'border-coffee-600');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.remove('text-coffee-400', 'border-coffee-700');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('selected-tags').value = selectedTags.join(',');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function submitReview(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>e.preventDefault();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (selectedRating === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('rating-error').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const content = document.getElementById('review-content').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (content.length &lt; 50) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>alert('Please write at least 50 characters.');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const name = document.getElementById('reviewer-name').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const title = document.getElementById('review-title').value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const character = document.getElementById('favorite-character').value;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newReview = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: reviews.length + 1,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>name: name,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>title: title,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>content: content,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>rating: selectedRating,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>date: new Date().toISOString().split('T')[0],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>likes: 0,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>tags: [...selectedTags],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>character: character,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>avatar: name.split(' ').map(n =&gt; n[0]).join('').toUpperCase().slice(0, 2),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>comments: 0</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>reviews.unshift(newReview);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>closeModal();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Switch to reviews view if first review</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (reviews.length === 1) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.getElementById('reviews-container').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.querySelector('main:not(#reviews-container)').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.querySelector('nav button span').textContent = 'Write Review';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderReviews();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateStats();</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Scroll to reviews</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('reviews-container').scrollIntoView({ behavior: 'smooth' });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function resetForm() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('review-form').reset();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedRating = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>selectedTags = [];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.star-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.remove('text-coffee-200');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.add('text-coffee-700');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.querySelectorAll('.tag-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.remove('bg-coffee-600', 'text-white', 'border-coffee-600');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>btn.classList.add('text-coffee-400', 'border-coffee-700');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('char-count').textContent = '0 characters';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Close modals on escape key</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('keydown', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (e.key === 'Escape') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>closeModal();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>closeDetailModal();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
